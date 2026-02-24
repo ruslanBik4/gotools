@@ -16,6 +16,7 @@ var stringExtTypes = map[types.BasicKind]string{
 	TArray:  "array",
 	TMap:    "map",
 	TStruct: "struct",
+	TAny:    "any",
 }
 
 // StringTypeKinds return describe of type
