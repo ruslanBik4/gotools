@@ -9,6 +9,7 @@ const (
 	TArray  types.BasicKind = -1
 	TMap    types.BasicKind = -2
 	TStruct types.BasicKind = -3
+	TAny    types.BasicKind = -4
 )
 
 var stringExtTypes = map[types.BasicKind]string{

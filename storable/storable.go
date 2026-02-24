@@ -10,8 +10,11 @@ package storable
 import (
 	"os"
 	"path"
+	"strings"
 
 	"github.com/pkg/errors"
+
+	"github.com/ruslanBik4/logs"
 )
 
 // MakeSrcDir create with destination directory 'dst'
@@ -38,6 +41,10 @@ func MakeSrcFile(dst, name string) (*os.File, error) {
 
 // CreateFile create/open file 'name.ext' inside 'dst'
 func CreateFile(dst, name, ext string) (*os.File, error) {
+	if parts := strings.Split(name, "/"); len(parts) > 1 {
+		logs.ErrorLog(os.MkdirAll(path.Join(dst, strings.Join(parts[:len(parts)-1], "/")), 0755))
+	}
+
 	f, err := os.Create(path.Join(dst, name) + "." + ext)
 	if err != nil && !os.IsExist(err) {
 		return nil, errors.Wrap(err, "creator")
